@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jun's Courting Message</title>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #ffe6f0; /* soft pastel pink */
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .message-container {
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 50px;
+  }
+
+  .jun-message {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff4d94;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .jun-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .typing-message {
+    font-size: 20px;
+    color: #333;
+    background: #fff0f5;
+    padding: 15px;
+    border-radius: 15px;
+    min-height: 80px;
+    white-space: pre-wrap;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  .buttons {
+    margin-top: 20px;
+    display: none;
+    gap: 15px;
+  }
+
+  .buttons button {
+    padding: 12px 25px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .buttons button:hover {
+    transform: scale(1.05);
+  }
+
+  .yes-btn {
+    background: #ff80b3;
+    color: #fff;
+  }
+
+  .think-btn {
+    background: #ffd6e8;
+    color: #333;
+  }
+
+  .emoji {
+    position: fixed;
+    top: -50px;
+    font-size: 28px;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(100vh); }
+  }
+</style>
+</head>
+<body>
+
+<div class="message-container">
+  <div class="jun-message" id="junMessage">From Jun 💖</div>
+  <div class="typing-message" id="typingMessage"></div>
+</div>
+
+<div class="buttons" id="buttons">
+  <button class="yes-btn" id="yesBtn">Yes ❤️</button>
+  <button class="think-btn" id="thinkBtn">I’ll think about it</button>
+</div>
+
+<script>
+const junMessage = document.getElementById("junMessage");
+const typingMessage = document.getElementById("typingMessage");
+const buttons = document.getElementById("buttons");
+const yesBtn = document.getElementById("yesBtn");
+
+const messageText = "I feel so peaceful when I'm with you…\nYour touch gives me butterflies… 💕\n\nI really like you and I want to be with you.\nCan I court you?";
+
+// Show Jun's name from top
+setTimeout(() => {
+  junMessage.classList.add("visible");
+  typeMessage();
+}, 800);
+
+// Typing effect
+function typeMessage() {
+  let index = 0;
+  function typing() {
+    if (index < messageText.length) {
+      typingMessage.textContent += messageText[index];
+      index++;
+      setTimeout(typing, 80); // typing speed
+    } else {
+      // Show buttons after message finished
+      buttons.style.display = "flex";
+    }
+  }
+  typing();
+}
+
+// Falling emojis on Yes click
+function createEmoji() {
+  const emoji = document.createElement("div");
+  emoji.classList.add("emoji");
+  emoji.textContent = ["❤️","💖","🥰","😍"][Math.floor(Math.random()*4)];
+  emoji.style.left = Math.random() * window.innerWidth + "px";
+  emoji.style.animationDuration = 2 + Math.random()*2 + "s";
+  document.body.appendChild(emoji);
+  emoji.addEventListener("animationend", ()=> emoji.remove());
+}
+
+yesBtn.addEventListener("click", () => {
+  typingMessage.textContent = "I loveee you babii! 🥰";
+  // Make emojis fall continuously for 10 seconds
+  const interval = setInterval(createEmoji, 150);
+  setTimeout(()=> clearInterval(interval), 10000);
+  buttons.style.display = "none";
+});
+</script>
+
+</body>
+</html>
